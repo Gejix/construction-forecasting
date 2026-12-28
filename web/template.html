@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en-GB"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Construction Forecasting · Gerald Juwah</title>
+<meta name="description" content="Estimate the days left on a construction project. Change progress or output to test a scenario against the current programme.">
+<style>/*STYLE*/</style>
+</head><body>
+<header><nav class="wrap" aria-label="Projects">
+<a class="brand" href="https://gejix.github.io/GeraldJuwah-Portfolio/"><svg aria-hidden="true" viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#174ee0"/><path d="M21 12H10V28H20V21H16 M30 12V27H24" stroke="white" stroke-width="3" fill="none"/></svg>Gerald Juwah<span> / AI lab</span></a>
+<div class="row"><a href="https://gejix.github.io/GeraldJuwah-Portfolio/#projects">All demos</a><a href="https://github.com/Gejix/construction-forecasting">GitHub ↗</a></div></nav></header>
+<main class="wrap"><div class="top"><div>
+<div class="kicker">06 / 06 &nbsp; · &nbsp; Project controls · Random forest</div>
+<h1>Construction Forecasting</h1><p>Estimate the days left on a construction project. Change progress or output to test a scenario against the current programme.</p></div>
+<div class="row"><button id="reset">Reset sample</button><button class="primary" id="export">Export CSV</button></div>
+</div><div id="stats" class="stats" role="status" aria-live="polite"></div>
+<noscript>This interactive example needs JavaScript. See the GitHub repository for the sample reports.</noscript>
+<div class="grid"><aside><h2>Progress report</h2><label>Held-out snapshot<select id="report"></select></label><label for="x0"><output id="x0Val"></output>Planned days left<input id="x0" type="range" min="0" max="200" step="1"></label><label for="x1"><output id="x1Val"></output>Progress<input id="x1" type="range" min="0" max="99" step="0.1"></label><label for="x2"><output id="x2Val"></output>Output per week<input id="x2" type="range" min="0.1" max="7" step="0.01"></label><label for="x3"><output id="x3Val"></output>Open actions<input id="x3" type="range" min="0" max="25" step="1"></label><label for="x4"><output id="x4Val"></output>Days lost in 30<input id="x4" type="range" min="0" max="30" step="1"></label><div class="notice" id="bounds" role="status"></div></aside><div style="min-width:0"><article><div class="heading"><h2>Days remaining</h2><span class="mono" id="asof"></span></div><div id="comparison" class="bars"></div><div id="summary" class="caption"></div></article>
+<article><div class="heading"><h2>Mean absolute error</h2><span class="mono">30 test projects</span></div>
+<div id="benchmark" class="bars"></div><p class="caption">These errors cover 90 progress reports from simulated projects. The simulator builds in delay. Performance on real projects is unknown.</p></article></div></div>
+<details><summary>How the model works and where it can fail</summary><p>This follow-up to my MSc uses 150 simulated projects in chronological groups. The earliest 90 train a 200-tree random forest. The next 30 set the uncertainty band using each project’s worst error. The final 30 are held out for evaluation. Actual finish dates are excluded from the features.</p>
+<p>The nominal 80% interval covered every report for 27 of the 30 test projects. It is illustrative and can miss badly on unfamiliar conditions. Edited reports are hypothetical. The observed result appears only when the original features are restored.</p><p><a href="https://github.com/Gejix/construction-forecasting#readme">Method and Python instructions ↗</a></p></details>
+</main><footer class="wrap"><span>Fictional data · Runs in this browser · Changes reset on reload</span><span><a href="https://github.com/Gejix/construction-forecasting/blob/main/snapshots.csv">Dataset</a> &nbsp; · &nbsp; <a href="https://github.com/Gejix/construction-forecasting/blob/main/predictions.csv">Predictions</a> &nbsp; · &nbsp; <a href="https://github.com/Gejix/construction-forecasting/blob/main/scores.json">Metrics</a></span></footer>
+<script type="application/json" id="sample">/*SAMPLE*/</script>
+<script>/*SCRIPT*/</script>
+</body></html>

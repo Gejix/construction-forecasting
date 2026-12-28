@@ -1,0 +1,20 @@
+{
+  "projects_train_calibrate_test": [
+    90,
+    30,
+    30
+  ],
+  "plan": {
+    "MAE_days": 39.3,
+    "RMSE_days": 44.25,
+    "bias_days": -39.3
+  },
+  "forest": {
+    "MAE_days": 9.66,
+    "RMSE_days": 12.36,
+    "bias_days": -1.6
+  },
+  "half_width_days": 27.04,
+  "snapshot_coverage": 0.967,
+  "whole_project_coverage": 0.9
+}
